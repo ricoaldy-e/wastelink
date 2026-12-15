@@ -1,6 +1,6 @@
 # WasteLink
 
-WasteLink is a directory of waste collectors (*pengepul*) in Indonesia. Residents browse collectors by waste category, read how to handle each type of waste, and contact a collector directly over WhatsApp. Visitors don't need an account. A small admin dashboard keeps the directory up to date.
+WasteLink is a directory of waste collectors (*pengepul*) in Indonesia. Residents browse collectors by waste category, read how to handle each type of waste, and contact a collector directly over WhatsApp. Visitors don't need an account. The site operator keeps the directory up to date through an admin dashboard.
 
 Live site: https://wastelinkhub.app
 
@@ -21,7 +21,7 @@ For visitors:
 3. Or open `/collectors` to search by collector name, description, or category, and narrow the list with category chips. Results show 8 per page. The search and category filter are kept in the URL (`?q=...&kategori=...`), so the back button restores them.
 4. On a collector page, tap the WhatsApp button or the Maps link. Numbers stored as `08...` are converted to `628...` for the `wa.me` link.
 
-For admins:
+For the admin, who is the site operator. Collectors don't have accounts; the operator adds and updates their listings.
 
 1. Sign in at `/login` with a Supabase Auth email and password. Requests to `/dashboard` without a session redirect to `/login`.
 2. Create, edit, or delete categories and collectors. Admin lists show 5 rows per page with search.
@@ -98,7 +98,7 @@ You also need:
 
 - A public Storage bucket named `wastelink-public`. Uploads go to its `categories/` and `collectors/` folders.
 - At least one user in Supabase Auth for the admin login. The app has no sign-up page.
-- Row Level Security policies that let anonymous users read both tables and let authenticated users write to them and to the bucket. The app runs every query with the anon key, so these policies are the only thing protecting writes.
+- Row Level Security policies that let anonymous users read both tables and let authenticated users write to them and to the bucket. The app runs every query with the anon key, so these policies are what enforces access at the database level.
 
 If your project URL differs from the one in `next.config.ts`, update `images.remotePatterns` there, or `next/image` will refuse to load uploaded images.
 
@@ -148,7 +148,6 @@ src/
 
 - No database migrations or seed data. The schema above has to be created by hand.
 - No automated tests.
-- Server Actions don't check the user's session themselves. They rely on Supabase RLS policies to reject writes from signed-out users.
 - The Supabase Storage hostname is hard-coded in `next.config.ts`.
 - Directory search and pagination run in the browser over the full list of active collectors, which is fine for a small directory but loads every row on each visit.
 - The collector "address" field stores a map link, not a street address. Collectors have no coordinates, so there is no distance sorting or map view.
