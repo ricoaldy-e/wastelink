@@ -1,76 +1,155 @@
 # WasteLink
 
-WasteLink is an information platform and waste-collector directory. It helps the public find collectors by waste category and available contact information, without creating an account.
+WasteLink is a directory of waste collectors (*pengepul*) in Indonesia. Residents browse collectors by waste category, read how to handle each type of waste, and contact a collector directly over WhatsApp. Visitors don't need an account. A small admin dashboard keeps the directory up to date.
 
-Production website: https://wastelinkhub.app
+Live site: https://wastelinkhub.app
 
-WasteLink does not process payments or transactions, book pickups, operate logistics, verify collectors, or guarantee their services. No production AI integration is implemented.
+The site's interface is in Indonesian.
 
-## Key Features
+## Why
 
-**Public Interface**
-- **Categorized Directory**: Browse waste collectors filtered by specific recycling categories (e.g., Plastic, Metal, Paper).
-- **Collector Profiles**: Detailed pages featuring operational hours, addresses, and accepted materials.
-- **Contact Links**: WhatsApp and location links where provided by directory records.
-- **Educational Content**: Category descriptions and waste-handling information where available.
-- **Product Information**: About, Contact, Privacy, and Terms pages accessible from the public footer.
+Someone with a bag of used cooking oil or a pile of cardboard often doesn't know who buys it nearby, and collector contacts are scattered across word of mouth and chat groups. WasteLink puts that information on one page per collector: accepted category, operating hours, a Google Maps link, and a WhatsApp button that opens a chat with a prefilled greeting.
 
-**Admin Dashboard**
-- **Content Management**: Complete CRUD operations for Collectors and Categories.
-- **Media Handling**: Integrated image uploading and storage management via Supabase.
-- **Admin Authentication**: Supabase login and session management; deployed database and storage permissions require separate verification.
-- **Responsive Management**: Fully optimized interface for both desktop and mobile administration.
+WasteLink only lists information. It doesn't process payments, book pickups, run logistics, or verify collectors. Visitors should confirm the details with the collector before going there.
 
-## Tech Stack
+## How it works
 
-- **Framework**: [Next.js 16.2.9](https://nextjs.org/) (App Router), React 19.2.4
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Database & Services**: [Supabase](https://supabase.com/) (PostgreSQL, Authentication, Storage)
+For visitors:
 
-## Prerequisites
+1. Open `/categories` to see every waste category with its count of active collectors, or search categories by name or description.
+2. Open a category to read its description and handling notes, then see the active collectors that accept it.
+3. Or open `/collectors` to search by collector name, description, or category, and narrow the list with category chips. Results show 8 per page. The search and category filter are kept in the URL (`?q=...&kategori=...`), so the back button restores them.
+4. On a collector page, tap the WhatsApp button or the Maps link. Numbers stored as `08...` are converted to `628...` for the `wa.me` link.
 
-- Node.js 20.9 or later (as required by the installed Next.js package)
-- npm or yarn
-- A Supabase project and account
+For admins:
 
-## Getting Started
+1. Sign in at `/login` with a Supabase Auth email and password. Requests to `/dashboard` without a session redirect to `/login`.
+2. Create, edit, or delete categories and collectors. Admin lists show 5 rows per page with search.
+3. Upload one image per record. The uploader accepts JPEG, PNG, or WebP up to 2 MB and stores it in the `wastelink-public` Supabase Storage bucket. Replacing or deleting a record also removes its old image from storage.
+4. Set a collector's status to inactive to hide it from the public site without deleting it.
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd wastelink
-   ```
+## Tech stack
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+- Next.js 16.2 (App Router, Server Actions) and React 19.2
+- TypeScript
+- Tailwind CSS 4
+- Supabase: Postgres, Auth, and Storage, through `@supabase/ssr`
+- Netlify for hosting (`netlify.toml`, `@netlify/plugin-nextjs`)
 
-3. **Environment Setup**
-   Create a `.env.local` file in the root directory based on the `.env.example` structure:
-   ```env
-   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
-   ```
+## Getting started
 
-4. **Run the development server**
-   ```bash
-   npm run dev
-   ```
-   Navigate to `http://localhost:3000` to view the application.
+### Prerequisites
 
-## Architecture & Structure
+- Node.js 20.9 or later (required by Next.js 16)
+- npm
+- A Supabase project
 
-- `/src/app/(public)` - Public-facing routing group (Home, Directories, Detail Pages)
-- `/src/app/(admin)` - Protected routing group for the admin dashboard
-- `/src/components` - Reusable UI components and feature-specific modules
-- `/src/lib` - Utility configurations (e.g., Supabase client initialization)
-- `/src/actions` - Server actions handling database mutations
-- `/src/types` - TypeScript interfaces
+### Install
 
-## Public readiness
+```bash
+git clone https://github.com/ricoaldy-e/WasteLink.git
+cd WasteLink
+npm install
+```
 
-Canonical URLs and public metadata use `https://wastelinkhub.app` through `src/lib/site.ts`. The sitemap lists the seven stable public entry pages; directory detail pages are discoverable through category and collector links. `robots.txt` permits public pages and excludes admin/auth paths from crawling; it is not an authorization mechanism.
+### Environment variables
 
-See [PROJECT_CONTEXT.md](docs/PROJECT_CONTEXT.md) for current scope and planned work.
+Copy `.env.example` to `.env.local` and fill in the values from your Supabase project settings.
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Your Supabase project URL, e.g. `https://xxxx.supabase.co` |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Yes | The project's anon (public) key |
+
+Both variables are exposed to the browser. Don't put the service role key here.
+
+### Supabase setup
+
+The repo has no migrations, so create these by hand in your Supabase project.
+
+`categories`
+
+| Column | Type |
+| --- | --- |
+| `id` | uuid, primary key |
+| `name` | varchar |
+| `description` | text, nullable |
+| `education_content` | text, nullable |
+| `image_url` | text, nullable |
+| `created_at` | timestamp |
+
+`collectors`
+
+| Column | Type |
+| --- | --- |
+| `id` | uuid, primary key |
+| `category_id` | uuid, nullable, references `categories.id` |
+| `name` | varchar |
+| `description` | text, nullable |
+| `address` | text, nullable (holds a Google Maps link) |
+| `phone` | varchar, nullable |
+| `whatsapp` | varchar, nullable |
+| `operational_hours` | varchar, nullable |
+| `image_url` | text, nullable |
+| `status` | boolean (`true` = shown publicly) |
+| `created_at` | timestamp |
+
+You also need:
+
+- A public Storage bucket named `wastelink-public`. Uploads go to its `categories/` and `collectors/` folders.
+- At least one user in Supabase Auth for the admin login. The app has no sign-up page.
+- Row Level Security policies that let anonymous users read both tables and let authenticated users write to them and to the bucket. The app runs every query with the anon key, so these policies are the only thing protecting writes.
+
+If your project URL differs from the one in `next.config.ts`, update `images.remotePatterns` there, or `next/image` will refuse to load uploaded images.
+
+### Run
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000. The admin dashboard is at http://localhost:3000/login.
+
+## Development
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run lint` | Run ESLint with `eslint-config-next` |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build |
+
+There are no automated tests yet. Before pushing, run `npm run lint` and `npm run build`; the build also type-checks the project.
+
+Netlify builds with `npm run build`. Set the same two environment variables in the Netlify site settings.
+
+## Project structure
+
+```
+src/
+  app/
+    (public)/     Home, categories, collectors, about, contact, privacy, terms
+    (admin)/      /login and /dashboard (category and collector CRUD)
+    api/auth/     Supabase auth callback
+    sitemap.ts, robots.ts, opengraph-image.tsx
+  actions/        Server Actions for auth, categories, and collectors
+  components/
+    ui/           Buttons, inputs, cards, pagination, and other primitives
+    layout/       Header, footer, admin sidebar, page shells
+    features/     Directory lists and cards; admin forms and image uploader
+  lib/
+    supabase/     Browser and server Supabase clients
+    site.ts       Site URL, shared metadata, and disclaimer text
+  middleware.ts   Redirects /dashboard to /login when signed out
+  types/          Category and Collector types
+```
+
+## Known limitations
+
+- No database migrations or seed data. The schema above has to be created by hand.
+- No automated tests.
+- Server Actions don't check the user's session themselves. They rely on Supabase RLS policies to reject writes from signed-out users.
+- The Supabase Storage hostname is hard-coded in `next.config.ts`.
+- Directory search and pagination run in the browser over the full list of active collectors, which is fine for a small directory but loads every row on each visit.
+- The collector "address" field stores a map link, not a street address. Collectors have no coordinates, so there is no distance sorting or map view.
+- The canonical site URL (`https://wastelinkhub.app`) is hard-coded in `src/lib/site.ts`. Change it if you deploy elsewhere.
