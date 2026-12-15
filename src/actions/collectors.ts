@@ -35,6 +35,12 @@ export async function createCollectorAction(
   }
 
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return { error: "Sesi Anda berakhir. Silakan login kembali.", success: null };
+  }
 
   const { error } = await supabase.from("collectors").insert({
     name,
@@ -80,6 +86,12 @@ export async function updateCollectorAction(
   }
 
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return { error: "Sesi Anda berakhir. Silakan login kembali.", success: null };
+  }
 
   const { data: oldData } = await supabase
     .from("collectors")
@@ -122,6 +134,12 @@ export async function updateCollectorAction(
 
 export async function deleteCollectorAction(id: string): Promise<ActionState> {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return { error: "Sesi Anda berakhir. Silakan login kembali.", success: null };
+  }
 
   const { data: oldData } = await supabase
     .from("collectors")

@@ -31,6 +31,12 @@ export async function createCategoryAction(
   }
 
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return { error: "Sesi Anda berakhir. Silakan login kembali.", success: null };
+  }
 
   const { error } = await supabase.from("categories").insert({
     name,
@@ -67,6 +73,12 @@ export async function updateCategoryAction(
   }
 
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return { error: "Sesi Anda berakhir. Silakan login kembali.", success: null };
+  }
 
   const { data: oldData } = await supabase
     .from("categories")
@@ -103,6 +115,12 @@ export async function updateCategoryAction(
 
 export async function deleteCategoryAction(id: string): Promise<ActionState> {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return { error: "Sesi Anda berakhir. Silakan login kembali.", success: null };
+  }
 
   const { data: oldData } = await supabase
     .from("categories")
