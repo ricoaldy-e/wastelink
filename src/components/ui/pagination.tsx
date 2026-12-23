@@ -36,7 +36,7 @@ export function Pagination({ page, total, onChange }: { page: number; total: num
                 onClick={() => onChange(n)}
                 aria-label={`Halaman ${n}`}
                 aria-current={n === page ? 'page' : undefined}
-                className={`inline-flex size-11 items-center justify-center rounded-sm text-small font-semibold tabular-nums transition-colors duration-150 ${
+                className={`inline-flex size-11 items-center justify-center rounded-full text-small font-semibold tabular-nums transition-colors duration-150 ${
                   n === page ? 'bg-primary text-on-primary' : 'text-ink hover:bg-bg-alt'
                 }`}
               >

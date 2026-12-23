@@ -4,18 +4,18 @@ import NextTopLoader from 'nextjs-toploader';
 import { SITE_URL, SITE_DESCRIPTION, OG_IMAGE } from '@/lib/site';
 
 // Self-host: tanpa fetch ke Google saat build, tanpa permintaan lintas-origin saat runtime.
-// Fraunces: variabel opsz + bobot (500-700); optical size otomatis menebalkan huruf di ukuran kecil. Plus Jakarta Sans: variabel 400-700.
-const fraunces = localFont({
-  src: '../fonts/fraunces.woff2',
-  weight: '500 700',
-  variable: '--font-fraunces',
+// Montserrat (judul) dan Nunito (teks), keduanya variabel.
+const montserrat = localFont({
+  src: '../fonts/montserrat.woff2',
+  weight: '600 900',
+  variable: '--font-montserrat',
   display: 'swap',
 });
 
-const jakarta = localFont({
-  src: '../fonts/plus-jakarta-sans.woff2',
-  weight: '400 700',
-  variable: '--font-jakarta',
+const nunito = localFont({
+  src: '../fonts/nunito.woff2',
+  weight: '400 800',
+  variable: '--font-nunito',
   display: 'swap',
 });
 
@@ -34,15 +34,17 @@ export const metadata = {
   twitter: { card: 'summary_large_image', images: ['/twitter-image'] },
 };
 
+export const viewport = { themeColor: '#ffffff' };
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className={`${fraunces.variable} ${jakarta.variable}`}>
+    <html lang="id" className={`${montserrat.variable} ${nunito.variable}`}>
       <body>
-        <NextTopLoader color="var(--color-primary)" showSpinner={false} />
+        <NextTopLoader color="var(--color-accent)" height={3} shadow={false} showSpinner={false} />
         {children}
       </body>
     </html>

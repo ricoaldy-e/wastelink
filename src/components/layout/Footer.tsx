@@ -1,22 +1,18 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Container } from '@/components/ui/container';
-import { Reveal } from '@/components/ui/reveal';
 import { CONTACT_EMAIL, SITE_DESCRIPTION } from '@/lib/site';
 
-/**
- * Footer - docs/DESIGN.md §3.4. Latar primary-pressed (#013D3C).
- * Kontras terukur: on-primary 11.02 · on-primary/80 7.63 · on-primary/70 6.19 · accent 6.71.
- * Outline fokus global (primary) hanya 1.66:1 di sini, jadi diganti accent.
- */
+/** Footer gelap. Outline fokus global (primary) tidak terlihat di sini, jadi diganti accent. */
 
 const groups = [
   {
-    id: 'footer-jelajahi',
-    title: 'Jelajahi',
+    id: 'footer-situs',
+    title: 'Situs',
     links: [
       { href: '/', label: 'Beranda' },
-      { href: '/categories', label: 'Kategori sampah' },
       { href: '/collectors', label: 'Daftar pengepul' },
+      { href: '/categories', label: 'Kategori limbah' },
       { href: '/about', label: 'Tentang WasteLink' },
     ],
   },
@@ -26,22 +22,25 @@ const groups = [
     links: [
       { href: '/contact', label: 'Kontak' },
       { href: '/privacy', label: 'Kebijakan privasi' },
-      { href: '/terms', label: 'Ketentuan layanan' },
+      { href: '/terms', label: 'Ketentuan penggunaan' },
     ],
   },
 ];
 
-// Hover seragam dengan tautan teks lain: warna naik + garis bawah tipis, bobot tetap.
-const linkClass = 'link-ui rounded-sm text-on-primary/80 hover:text-on-primary';
+const linkClass = 'link-ui rounded-sm text-white/75 hover:text-white';
 
 export const Footer = () => (
-  <footer className="mt-auto overflow-hidden bg-primary-pressed text-on-primary [&_:focus-visible]:outline-accent">
+  <footer className="mt-auto bg-ink text-white [&_:focus-visible]:outline-accent">
     <Container className="pt-16 md:pt-20">
-      <div className="grid gap-10 md:grid-cols-12 md:gap-6">
-        <div className="md:col-span-6">
-          <p className="max-w-[38ch] text-body-lg text-on-primary">{SITE_DESCRIPTION}</p>
+      <div className="grid grid-cols-2 gap-10 md:grid-cols-12 md:gap-6">
+        <div className="col-span-2 md:col-span-6">
+          <p className="flex items-center gap-3">
+            <Image src="/logo-mark.png" alt="" width={56} height={42} className="h-11 w-auto object-contain" />
+            <span className="font-display text-[2.25rem] font-extrabold leading-none tracking-[-0.02em]">WasteLink</span>
+          </p>
+          <p className="mt-5 max-w-[40ch] text-body text-white/75">{SITE_DESCRIPTION}</p>
           {CONTACT_EMAIL && (
-            <a href={`mailto:${CONTACT_EMAIL}`} className={`mt-6 inline-block break-all text-body ${linkClass}`}>
+            <a href={`mailto:${CONTACT_EMAIL}`} className={`mt-4 inline-block break-all text-body ${linkClass}`}>
               {CONTACT_EMAIL}
             </a>
           )}
@@ -49,10 +48,10 @@ export const Footer = () => (
 
         {groups.map((group) => (
           <nav key={group.id} aria-labelledby={group.id} className="md:col-span-3">
-            <h2 id={group.id} className="text-eyebrow text-accent">
+            <h2 id={group.id} className="font-display text-body font-bold">
               {group.title}
             </h2>
-            <ul className="mt-4 flex flex-col gap-1">
+            <ul className="mt-3 flex flex-col">
               {group.links.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={`inline-flex min-h-11 items-center text-body ${linkClass}`}>
@@ -65,21 +64,9 @@ export const Footer = () => (
         ))}
       </div>
 
-      {/* Wordmark dekoratif; nama merek sudah ada di header dan copyright. Lebar font mengikuti lebar kolom (cqw), rata tengah. */}
-      <Reveal className="mt-16 [container-type:inline-size]">
-        <p
-          aria-hidden="true"
-          className="select-none whitespace-nowrap text-center font-display font-semibold leading-[0.9] tracking-[-0.02em] text-on-primary text-[length:21.2cqw]"
-        >
-          WasteLink
-        </p>
-      </Reveal>
-
-      <div className="mt-8 flex flex-col gap-2 border-t border-on-primary/15 py-6 text-small text-on-primary/70 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          &copy; {new Date().getFullYear()} WasteLink. Seluruh hak cipta dilindungi.
-        </p>
-        <Link href="/login" className="link-ui inline-flex min-h-11 items-center rounded-sm text-on-primary/70 hover:text-on-primary">
+      <div className="mt-12 flex flex-col gap-2 border-t border-white/15 py-6 text-small text-white/65 sm:flex-row sm:items-center sm:justify-between">
+        <p>&copy; {new Date().getFullYear()} WasteLink. Seluruh hak cipta dilindungi.</p>
+        <Link href="/login" className="link-ui inline-flex min-h-11 items-center rounded-sm text-white/65 hover:text-white">
           Masuk admin
         </Link>
       </div>

@@ -8,10 +8,10 @@ const inlineLink = 'link font-medium text-primary hover:text-primary-hover';
 
 export default function ContactPage() {
   return (
-    <LegalPage title="Kontak" intro="Setiap kebutuhan punya pihak yang tepat. Halaman ini menunjukkan siapa yang perlu Anda hubungi.">
+    <LegalPage title="Kontak" intro="Pilih sesuai keperluan Anda.">
       <LegalSection title="Memastikan jenis limbah atau jam buka">
         <p>
-          Hubungi pengepulnya langsung lewat WhatsApp di halaman detail. Pengepul yang tahu persis apa yang mereka terima hari ini.
+          Hubungi pengepulnya lewat WhatsApp. Merekalah yang tahu apa yang diterima hari ini.
         </p>
         <p>
           <Link href="/collectors" className={inlineLink}>Lihat daftar pengepul</Link>

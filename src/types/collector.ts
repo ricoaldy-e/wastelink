@@ -11,8 +11,3 @@ export interface Collector {
   status: boolean;
   created_at: string;
 }
-
-/** Joined shape when querying with category name */
-export interface CollectorWithCategory extends Collector {
-  categories: { id: string; name: string } | null;
-}

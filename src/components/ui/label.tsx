@@ -3,7 +3,7 @@ import * as React from 'react';
 export type LabelProps = React.LabelHTMLAttributes<HTMLLabelElement>;
 
 /**
- * Label – docs/DESIGN.md §10. Jakarta 600 14px, sentence case.
+ * Label – docs/DESIGN.md §10. Nunito 600 14px, sentence case.
  */
 export const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
   ({ className = '', ...props }, ref) => {

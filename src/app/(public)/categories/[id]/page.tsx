@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Section } from '@/components/layout/Section';
 import { BackLink } from '@/components/ui/back-link';
-import { CollectorCard, collectorListClass } from '@/components/features/CollectorCard';
+import { CollectorCard, collectorGridClass } from '@/components/features/CollectorCard';
 import { StateMessage } from '@/components/features/StateMessage';
 import { createClient } from '@/lib/supabase/server';
 import { publicMetadata } from '@/lib/site';
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: CategoryDetailPageProps) {
     notFound();
   }
 
-  return publicMetadata(`${category.name} | WasteLink`, `Informasi kategori ${category.name}, materi pengelolaan yang tersedia, dan daftar pengepul yang menerimanya.`, `/categories/${encodeURIComponent(resolvedParams.id)}`);
+  return publicMetadata(`${category.name} | WasteLink`, `Cara mengelola limbah ${category.name.toLowerCase()} dan pengepul yang menerimanya.`, `/categories/${encodeURIComponent(resolvedParams.id)}`);
 }
 
 export default async function CategoryDetailPage({ params }: CategoryDetailPageProps) {
@@ -57,21 +57,20 @@ export default async function CategoryDetailPage({ params }: CategoryDetailPageP
 
         <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <p className="text-eyebrow text-muted">Kategori limbah</p>
-            <h1 className="mt-3 break-words text-h1 text-ink">{category.name}</h1>
-            <p className="mt-4 max-w-[56ch] text-body-lg text-muted">{category.description || 'Deskripsi kategori belum tersedia.'}</p>
+            <h1 className="break-words text-h1 uppercase text-ink">{category.name}</h1>
+            <p className="mt-4 max-w-[56ch] text-body-lg text-muted">{category.description}</p>
 
             {category.education_content && (
               <section aria-labelledby="edu-heading" className="mt-10">
                 <h2 id="edu-heading" className="text-h4 text-ink">Cara mengelola</h2>
-                <div className="mt-4 border-t-2 border-ink pt-4">
+                <div className="mt-3 border-t border-border pt-4">
                   <p className="max-w-[65ch] whitespace-pre-line text-body text-muted">{category.education_content}</p>
                 </div>
               </section>
             )}
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="max-w-sm lg:col-span-5 lg:max-w-none">
             <ViewTransition name={`category-image-${category.id}`} share="morph">
               <div className="relative aspect-[4/3] overflow-hidden rounded-lg border border-border bg-surface">
                 {category.image_url ? (
@@ -81,7 +80,7 @@ export default async function CategoryDetailPage({ params }: CategoryDetailPageP
                     fill
                     priority
                     sizes="(min-width: 1024px) 40vw, 100vw"
-                    className="object-contain p-4"
+                    className="object-contain p-6"
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-center justify-center text-small text-subtle">Tanpa gambar</div>
@@ -93,9 +92,9 @@ export default async function CategoryDetailPage({ params }: CategoryDetailPageP
       </Section>
 
       <Section className="border-t border-border bg-bg-alt" contained>
-        <h2 className="break-words text-h2 text-ink">Pengepul {category.name}</h2>
+        <h2 className="break-words text-h2 uppercase text-ink">Pengepul {category.name}</h2>
         <p role="status" className="mt-4 text-body-lg text-muted tabular-nums">
-          {collectorsError ? 'Data pengepul gagal dimuat.' : `${collectors?.length ?? 0} pengepul menerima limbah kategori ini.`}
+          {collectorsError ? 'Data pengepul gagal dimuat.' : `${collectors?.length ?? 0} pengepul menerima limbah jenis ini.`}
         </p>
 
         <div className="mt-8">
@@ -107,15 +106,15 @@ export default async function CategoryDetailPage({ params }: CategoryDetailPageP
 
           {!collectorsError && (!collectors || collectors.length === 0) && (
             <StateMessage title="Belum ada pengepul untuk kategori ini">
-              Belum ada pengepul terdaftar yang menerima {category.name}. Silakan lihat kategori lain atau kembali lagi nanti.
+              Belum ada pengepul yang menerima {category.name}. Coba lihat kategori lain.
             </StateMessage>
           )}
 
           {!collectorsError && collectors && collectors.length > 0 && (
-            <ul className={collectorListClass()}>
+            <ul className={collectorGridClass}>
               {collectors.map((collector) => (
                 <li key={collector.id}>
-                  <CollectorCard collector={collector} showCategory={false} />
+                  <CollectorCard collector={collector} categoryName={category.name} showCategory={false} />
                 </li>
               ))}
             </ul>

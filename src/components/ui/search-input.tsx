@@ -35,7 +35,7 @@ export function SearchInput({ value, onValueChange, label, placeholder, classNam
         value={value}
         onChange={(e) => onValueChange(e.target.value)}
         // ikon "x" bawaan Chrome disembunyikan; tombol hapus sendiri di bawah
-        className="ps-11 pe-11 [&::-webkit-search-cancel-button]:appearance-none"
+        className="rounded-full! ps-11 pe-11 [&::-webkit-search-cancel-button]:appearance-none"
       />
       {value && (
         <button

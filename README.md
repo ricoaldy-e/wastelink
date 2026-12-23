@@ -30,7 +30,7 @@ For the admin, who is the site operator. Collectors don't have accounts; the ope
 
 ## Tech stack
 
-- Next.js 16.2 (App Router, Server Actions) and React 19.2
+- Next.js 16.5 (App Router, Server Actions) and React 19.2
 - TypeScript
 - Tailwind CSS 4
 - Supabase: Postgres, Auth, and Storage, through `@supabase/ssr`
@@ -98,6 +98,7 @@ You also need:
 
 - A public Storage bucket named `wastelink-public`. Uploads go to its `categories/` and `collectors/` folders.
 - At least one user in Supabase Auth for the admin login. The app has no sign-up page.
+- **New sign-ups turned off** (Authentication → Sign In / Providers → "Allow new users to sign up"). The app treats every signed-in user as the admin, so with sign-ups open anyone holding the public anon key can create an account and edit the directory.
 - Row Level Security policies that let anonymous users read both tables and let authenticated users write to them and to the bucket. The app runs every query with the anon key, so these policies are what enforces access at the database level.
 
 If your project URL differs from the one in `next.config.ts`, update `images.remotePatterns` there, or `next/image` will refuse to load uploaded images.
@@ -116,10 +117,11 @@ Open http://localhost:3000. The admin dashboard is at http://localhost:3000/logi
 | --- | --- |
 | `npm run dev` | Start the dev server |
 | `npm run lint` | Run ESLint with `eslint-config-next` |
+| `npm test` | Check the collector formatting helpers (Node 22.18 or later, which can import TypeScript) |
 | `npm run build` | Create a production build |
 | `npm run start` | Serve the production build |
 
-There are no automated tests yet. Before pushing, run `npm run lint` and `npm run build`; the build also type-checks the project.
+The only automated test covers `src/lib/collector.ts`. Before pushing, run `npm test`, `npm run lint`, and `npm run build`; the build also type-checks the project.
 
 Netlify builds with `npm run build`. Set the same two environment variables in the Netlify site settings.
 
@@ -140,6 +142,7 @@ src/
   lib/
     supabase/     Browser and server Supabase clients
     site.ts       Site URL, shared metadata, and disclaimer text
+    collector.ts  Opening hours, WhatsApp link, and Maps link formatting
   middleware.ts   Redirects /dashboard to /login when signed out
   types/          Category and Collector types
 ```
@@ -147,7 +150,7 @@ src/
 ## Known limitations
 
 - No database migrations or seed data. The schema above has to be created by hand.
-- No automated tests.
+- Automated tests only cover the formatting helpers, not the pages or Server Actions.
 - The Supabase Storage hostname is hard-coded in `next.config.ts`.
 - Directory search and pagination run in the browser over the full list of active collectors, which is fine for a small directory but loads every row on each visit.
 - The collector "address" field stores a map link, not a street address. Collectors have no coordinates, so there is no distance sorting or map view.

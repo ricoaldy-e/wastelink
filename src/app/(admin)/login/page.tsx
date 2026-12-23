@@ -31,7 +31,7 @@ export default function LoginPage() {
           <p className="mt-4 text-body-lg text-on-primary/90">Kelola kategori limbah dan data pengepul yang tampil di direktori publik.</p>
         </div>
         <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg outline -outline-offset-1 outline-white/10">
-          <Image src="/login.png" alt="Tampilan panel admin WasteLink" fill className="object-cover object-top" sizes="50vw" />
+          <Image src="/images/pengepul-pilah.jpg" alt="" fill className="object-cover" sizes="(min-width: 1024px) 50vw, 0px" />
         </div>
       </div>
     </main>

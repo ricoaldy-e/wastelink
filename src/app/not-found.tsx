@@ -1,41 +1,26 @@
-import Link from "next/link";
 import { Container } from "@/components/ui/container";
-import { ArrowIcon } from "@/components/ui/arrow-icon";
-import { LostBinIllustration } from "@/components/features/Illustrations";
+import { ButtonLink } from "@/components/ui/button-link";
+import { LeafPattern } from "@/components/layout/LeafPattern";
 
 export const metadata = {
   title: "Halaman Tidak Ditemukan | WasteLink",
-  description:
-    "Halaman atau informasi yang Anda cari tidak tersedia di WasteLink.",
+  description: "Halaman yang Anda cari tidak ada di WasteLink.",
   robots: { index: false, follow: true },
 };
 
 export default function GlobalNotFound() {
   return (
-    <main className="flex min-h-screen items-center bg-bg py-16">
-      <Container className="grid items-center gap-10 lg:grid-cols-12 lg:gap-6">
-        <div className="lg:col-span-6">
-          <p
-            aria-hidden="true"
-            className="select-none font-display font-semibold leading-[0.9] lining-nums text-primary text-[length:clamp(8rem,2rem_+_30vw,20rem)]"
-          >
-            404
-          </p>
-          <h1 className="mt-8 text-h2 text-ink">Halaman tidak ditemukan</h1>
-          <p className="mt-4 max-w-[48ch] text-body-lg text-muted">
-            Halaman atau data yang Anda cari tidak ada, sudah dihapus, atau
-            belum tersedia saat ini.
-          </p>
-          <Link
-            href="/"
-            className="mt-8 inline-flex h-11 items-center gap-2 rounded-sm bg-primary px-5 text-btn text-on-primary transition-colors duration-150 hover:bg-primary-hover active:bg-primary-pressed motion-safe:hover:[&_[data-arrow]]:translate-x-0.5"
-          >
-            Kembali ke beranda
-            <ArrowIcon />
-          </Link>
-        </div>
-        <div className="max-w-md lg:col-span-6 lg:max-w-none">
-          <LostBinIllustration />
+    <main className="relative isolate flex min-h-screen items-center overflow-hidden bg-primary py-16 text-white [&_:focus-visible]:outline-white">
+      <LeafPattern className="-right-24 -top-16 w-[44rem]" />
+      <Container>
+        <p aria-hidden="true" className="rise select-none font-display text-[length:clamp(6rem,3rem_+_16vw,13rem)] font-extrabold leading-[0.9] text-accent">
+          404
+        </p>
+        <h1 className="mt-4 text-h2 uppercase">Halaman ini tidak ada</h1>
+        <p className="mt-3 max-w-[48ch] text-body-lg text-white/90">Alamatnya mungkin salah ketik, atau datanya sudah dihapus.</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <ButtonLink href="/collectors" variant="light">Cari pengepul</ButtonLink>
+          <ButtonLink href="/" variant="dark">Ke beranda</ButtonLink>
         </div>
       </Container>
     </main>

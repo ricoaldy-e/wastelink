@@ -3,9 +3,10 @@
 import { useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SearchInput } from "@/components/ui/search-input";
-import { CollectorCard, collectorListClass, type CollectorCardData } from "@/components/features/CollectorCard";
+import { CollectorCard, collectorGridClass, type CollectorCardData } from "@/components/features/CollectorCard";
 import { Pagination } from "@/components/ui/pagination";
 import { StateMessage } from "@/components/features/StateMessage";
+import { Reveal } from "@/components/ui/reveal";
 
 interface Collector extends CollectorCardData {
   status: boolean;
@@ -27,7 +28,7 @@ function Chip({ selected, onClick, children }: { selected: boolean; onClick: () 
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={`inline-flex min-h-11 items-center rounded-sm border px-4 text-small font-semibold transition-colors duration-150 ${
+      className={`inline-flex min-h-11 items-center rounded-full border px-5 text-small font-bold transition-[color,background-color,border-color,scale] duration-150 motion-safe:active:scale-95 ${
         selected ? "border-primary bg-primary text-on-primary" : "border-border-strong bg-surface text-ink hover:border-ink"
       }`}
     >
@@ -81,13 +82,15 @@ export function CollectorsList({ collectors, initialQuery = "", initialCategory 
 
   return (
     <div className="w-full">
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
+        <div className="w-full lg:max-w-md">
         <SearchInput
           value={query}
           onValueChange={(v) => applyFilters(v, category)}
           label="Cari pengepul"
-          placeholder="Cari nama atau jenis limbah"
+          placeholder="Cari nama atau jenis limbah…"
         />
+        </div>
         {categoryNames.length > 1 && (
           <div role="group" aria-label="Filter kategori" className="flex flex-wrap gap-2">
             <Chip selected={!category} onClick={() => applyFilters(query, "")}>Semua</Chip>
@@ -113,11 +116,12 @@ export function CollectorsList({ collectors, initialQuery = "", initialCategory 
 
       {filtered.length > 0 ? (
         <>
-          <ul className={`mt-2 ${collectorListClass()}`}>
-            {items.map((c) => (
-              <li key={c.id}>
+          <h2 className="sr-only">Daftar hasil</h2>
+          <ul className={`mt-4 ${collectorGridClass}`}>
+            {items.map((c, i) => (
+              <Reveal as="li" key={c.id} delay={(i % 4) * 70}>
                 <CollectorCard collector={c} categoryName={c.categories?.name} />
-              </li>
+              </Reveal>
             ))}
           </ul>
           {totalPages > 1 && <Pagination page={page} total={totalPages} onChange={goToPage} />}

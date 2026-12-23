@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privasi" intro="Penjelasan ini mencakup data dan fitur yang tersedia di WasteLink.">
       <LegalSection title="Penelusuran tanpa akun">
-        <p>Halaman publik dapat digunakan tanpa pendaftaran atau login. Pencarian kategori dan pengepul menyaring daftar di browser; fitur ini tidak mengirim kata pencarian ke server atau menyimpannya sebagai riwayat pencarian.</p>
+        <p>Halaman publik dapat digunakan tanpa pendaftaran atau login. Kata pencarian pengepul dicantumkan di alamat halaman supaya hasilnya bisa dibagikan, sehingga dapat tercatat di log teknis server. WasteLink tidak menyimpannya sebagai riwayat pencarian.</p>
       </LegalSection>
       <LegalSection title="Data direktori dan layanan pendukung">
         <p>WasteLink menggunakan Supabase untuk menyimpan data kategori, informasi pengepul, dan gambar yang dikelola admin. Informasi pengepul seperti nama, deskripsi, kategori, kontak, lokasi, dan jam operasional ditampilkan ketika tersedia. Jika informasi tentang Anda perlu dikoreksi atau dihapus, sampaikan <ContactChannel />.</p>
