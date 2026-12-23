@@ -1,12 +1,11 @@
 import { Section } from '@/components/layout/Section';
-import { CartIllustration } from '@/components/features/Illustrations';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { StateMessage } from '@/components/features/StateMessage';
 import { createClient } from '@/lib/supabase/server';
 import { CollectorsList } from '@/components/features/CollectorsList';
 import { publicMetadata } from '@/lib/site';
 
-export const metadata = publicMetadata('Daftar Pengepul | WasteLink', 'Cari informasi pengepul limbah berdasarkan kategori sampah, lalu lihat kontak dan lokasi yang tersedia.', '/collectors');
+export const metadata = publicMetadata('Daftar Pengepul | WasteLink', 'Daftar pengepul limbah beserta jam buka, WhatsApp, dan rute. Cari menurut nama atau jenis limbah.', '/collectors');
 
 const first = (v: string | string[] | undefined) => (typeof v === 'string' ? v.trim().slice(0, 100) : '');
 
@@ -46,10 +45,9 @@ export default async function CollectorsPage({
   return (
     <>
       <PageHeader
-        eyebrow="Direktori WasteLink"
+        label="Direktori"
         title="Daftar pengepul"
-        description="Cari berdasarkan nama atau jenis limbah, lalu lihat kontak dan lokasi yang tersedia."
-        art={<CartIllustration />}
+        description="Cari menurut nama atau jenis limbah, lalu hubungi langsung dari daftar ini."
       />
 
       <Section className="pt-8 md:pt-10" contained>
@@ -63,7 +61,7 @@ export default async function CollectorsPage({
           <StateMessage
             title="Belum ada pengepul terdaftar"
           >
-            Direktori ini belum memiliki pengepul. Silakan kembali lagi nanti.
+            Daftar ini akan terisi begitu pengelola menambahkan pengepul.
           </StateMessage>
         )}
 

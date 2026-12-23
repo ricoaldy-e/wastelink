@@ -1,21 +1,18 @@
-import type { ReactNode } from 'react';
 import { Container } from '@/components/ui/container';
+import { LeafPattern } from '@/components/layout/LeafPattern';
 
 /**
- * Kepala halaman daftar (Kategori, Pengepul, Tentang). Teks statis, jadi loading.tsx memakai komponen
- * yang sama persis dan tidak ada layout shift saat data tiba. `art` = ilustrasi garis statis di kanan (lg ke atas);
- * sengaja tanpa animasi masuk karena ini bagian pertama halaman.
+ * Kepala halaman dalam. Teks statis, jadi loading.tsx memakai komponen yang sama persis dan tidak ada
+ * layout shift saat data tiba. Tanpa animasi masuk sendiri (transisi halaman sudah cukup).
  */
-export function PageHeader({ eyebrow, title, description, art }: { eyebrow: string; title: string; description: string; art?: ReactNode }) {
+export function PageHeader({ label, title, description }: { label?: string; title: string; description: string }) {
   return (
-    <div className="border-b border-border bg-bg-alt">
-      <Container className="py-10 md:py-14 lg:grid lg:grid-cols-12 lg:items-end lg:gap-6">
-        <div className="lg:col-span-7">
-          <p className="text-eyebrow text-muted">{eyebrow}</p>
-          <h1 className="mt-3 text-h1 text-ink">{title}</h1>
-          <p className="mt-4 max-w-[52ch] text-body-lg text-muted">{description}</p>
-        </div>
-        {art && <div className="hidden lg:col-span-5 lg:block">{art}</div>}
+    <div className="relative isolate overflow-hidden bg-primary text-white">
+      <LeafPattern />
+      <Container className="py-8 md:py-11">
+        {label && <p className="mb-2 font-display text-small font-bold uppercase tracking-[0.08em] text-white/75">{label}</p>}
+        <h1 className="text-h1 uppercase">{title}</h1>
+        <p className="mt-4 max-w-[56ch] text-body-lg text-white/90">{description}</p>
       </Container>
     </div>
   );

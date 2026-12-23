@@ -1,26 +1,23 @@
 import { Section } from '@/components/layout/Section';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { CONTACT_EMAIL } from '@/lib/site';
 
-/**
- * Halaman teks panjang (Privasi, Ketentuan, Kontak): satu kolom baca ≤ 68ch, rata kiri,
- * h1 → h2 (text-h3) dipisah garis. Tanpa kartu pembungkus.
- */
+/** Halaman teks panjang (Privasi, Ketentuan, Kontak): kepala halaman, lalu satu kolom baca ≤ 68ch. */
 export function LegalPage({ title, intro, children }: { title: string; intro: string; children: React.ReactNode }) {
   return (
-    <Section className="pt-10 md:pt-14" contained>
-      <article className="max-w-[68ch]">
-        <h1 className="text-h1 text-ink">{title}</h1>
-        <p className="mt-4 text-body-lg text-muted">{intro}</p>
-        <div className="mt-10 border-t-2 border-ink">{children}</div>
-      </article>
-    </Section>
+    <>
+      <PageHeader title={title} description={intro} />
+      <Section className="pt-6! md:pt-8!" contained>
+        <article className="max-w-[68ch]">{children}</article>
+      </Section>
+    </>
   );
 }
 
 export function LegalSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="border-b border-border py-8">
-      <h2 className="text-h3 text-ink">{title}</h2>
+      <h2 className="text-h4 text-ink">{title}</h2>
       <div className="mt-3 space-y-4 text-body text-muted">{children}</div>
     </section>
   );

@@ -19,10 +19,9 @@ export default function GlobalError({
   return (
     <main className="flex min-h-screen items-center bg-bg py-16">
       <Container>
-        <p className="text-eyebrow text-error">Kesalahan sistem</p>
-        <h1 className="mt-3 text-h1 text-ink">Halaman gagal dimuat</h1>
+        <h1 className="text-h1 text-ink">Halaman gagal dimuat</h1>
         <p className="mt-4 max-w-[48ch] text-body-lg text-muted">
-          Sistem mengalami kendala teknis saat memproses permintaan Anda. Coba muat ulang; kalau masih gagal, kembali ke beranda atau coba lagi nanti.
+          Ada gangguan saat mengambil data. Coba lagi; kalau masih gagal, kembali beberapa menit lagi.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Button variant="primary" onClick={() => reset()}>

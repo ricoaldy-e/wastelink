@@ -3,26 +3,26 @@
 /* Token sumber: docs/DESIGN.md. Rasio kontras di komentar = terukur terhadap --color-bg kecuali disebut lain. */
 @theme {
   /* Warna – permukaan: kertas netral-dingin (bukan krem), supaya terasa seperti dokumen resmi/peta */
-  --color-bg: #F5F7F6;
-  --color-bg-alt: #E2EAE6;
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #EEF5F1;
   --color-surface: #FFFFFF;
-  --color-border: #D5DDDA;          /* dekoratif saja, 1.29:1 */
-  --color-border-strong: #6F7D79;   /* garis kontrol, 4.0:1 */
+  --color-border: #DCE6E0;
+  --color-border-strong: #6B7A72;
 
   /* Warna – teks */
-  --color-ink: #111C1B;             /* 16.19:1 */
-  --color-muted: #4A5957;           /* 6.83:1, 6.0:1 di bg-alt */
-  --color-subtle: #5B6967;          /* placeholder / meta, 5.33:1 (4.68:1 di bg-alt) */
+  --color-ink: #0E1411;
+  --color-muted: #57625C;
+  --color-subtle: #5C6761;
 
   /* Warna – aksi (hijau tua) */
-  --color-primary: #0A5A55;         /* 7.49:1 */
-  --color-primary-hover: #084A46;
-  --color-primary-pressed: #063835;
-  --color-primary-subtle: #E1EEEB;  /* primary di atasnya 6.76:1 */
-  --color-on-primary: #F5F7F6;      /* di atas primary 7.49:1 */
+  --color-primary: #087443;
+  --color-primary-hover: #065F37;
+  --color-primary-pressed: #053D24;
+  --color-primary-subtle: #E4F2EA;
+  --color-on-primary: #FFFFFF;
 
   /* Warna – aksen: hanya penanda status dan teks kecil di latar gelap (footer) */
-  --color-accent: #67D695;          /* mint: fill dengan teks ink, atau teks di latar gelap (7.16:1); jangan jadi teks di bg terang (1.6:1) */
+  --color-accent: #93C453;
   --color-accent-subtle: #E9F7EF;
 
   /* Warna – status */
@@ -32,12 +32,12 @@
   --color-error-bg: #FBECEB;
 
   /* Font – variabel next/font di-inject di <html> (layout.tsx) */
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-body: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-montserrat), "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-nunito), "Segoe UI", system-ui, sans-serif;
 
-  /* Radius – dua nilai */
+  /* Radius: kartu dan foto bersudut tajam (0), kontrol 4px, tombol pill */
   --radius-sm: 4px;
-  --radius-lg: 8px;
+  --radius-lg: 0px;
 
   /* Shadow – minim, diwarnai ink */
   --shadow-sm: 0 1px 2px rgb(37 45 45 / 0.06);
@@ -74,7 +74,7 @@
   h1,
   h2 {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 800;
     line-height: 1.1;
     letter-spacing: -0.015em;
     text-wrap: balance;
@@ -183,47 +183,48 @@
   transition: none;
 }
 
-/* Ilustrasi garis "digambar": tiap <path> (pathLength=1) digoreskan lewat stroke-dashoffset, urutan lewat --d
-   pada grup induk. Gambar di bawah lipatan (deferred, lihat line-art.tsx) tertahan sampai masuk layar.
-   Di prefers-reduced-motion tidak ada aturan ini, jadi gambar langsung utuh. */
-@media (prefers-reduced-motion: no-preference) {
-  .draw path:not(.art-fill) {
-    stroke-dasharray: 1 1.05;
-    animation: draw var(--draw-dur, 1100ms) var(--ease-out) both;
-    animation-delay: var(--d, 0ms);
-  }
-  .draw .art-fill {
-    animation: art-fill 700ms ease-out both;
-    animation-delay: calc(var(--d, 0ms) + 500ms);
-  }
-  .draw[data-static] path:not(.art-fill),
-  .draw[data-static] .art-fill {
-    animation: none;
-  }
-  .draw[data-defer=""] path:not(.art-fill),
-  .draw[data-defer=""] .art-fill {
-    animation: none;
-  }
-  .draw[data-defer="armed"] path:not(.art-fill),
-  .draw[data-defer="armed"] .art-fill {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes draw {
-  from { stroke-dashoffset: 1.02; }
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes art-fill {
-  from { opacity: 0; }
-}
-
 [data-reveal="shown"] {
   transition:
     opacity 600ms var(--ease-out),
     translate 600ms var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* =====================
+   Gerak & hover: semuanya mati di prefers-reduced-motion.
+   card-hover: garis tepi kartu menegas saat disorot.
+   rise      : muncul naik sekali saat dimuat (hero); jeda lewat --d.
+   hero-zoom : foto hero mengendur pelan dari 1.08 ke 1.
+===================== */
+/* Kartu yang bisa diklik: hanya garis tepi yang menegas. Tanpa bayangan, tanpa terangkat. */
+@utility card-hover {
+  transition: border-color 200ms var(--ease-out);
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--color-ink);
+    }
+  }
+}
+
+@utility rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 700ms var(--ease-out) both;
+    animation-delay: var(--d, 0ms);
+  }
+}
+
+@utility hero-zoom {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: hero-zoom 1800ms var(--ease-out) both;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 18px; }
+}
+
+@keyframes hero-zoom {
+  from { scale: 1.08; }
 }
 
 /* =====================
@@ -272,13 +273,13 @@
 
 /* =====================
    Skala tipe – docs/DESIGN.md §2.2
-   Fluid 360px → 1280px. Display/h1/h2: Fraunces 600 (huruf kecil biasa, optical size otomatis); sisanya Plus Jakarta Sans.
+   Fluid 360px → 1280px. Display/h1/h2: Montserrat 800; sisanya Nunito.
 ===================== */
 
 @utility text-display {
   font-family: var(--font-display);
   font-size: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -287,7 +288,7 @@
 @utility text-h1 {
   font-family: var(--font-display);
   font-size: clamp(2.25rem, 1.66rem + 2.6vw, 3.75rem);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -296,7 +297,7 @@
 @utility text-h2 {
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 1.46rem + 1.3vw, 2.5rem);
-  font-weight: 600;
+  font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -367,4 +368,35 @@
 
 html[data-scroll-behavior="smooth"] {
   scroll-behavior: smooth;
+}
+
+/* Tanpa jeda ketuk-ganda di ponsel. */
+a,
+button,
+input,
+summary {
+  touch-action: manipulation;
+}
+
+/* Tanpa efek karet di ujung halaman: di mouse/trackpad, dan di beranda pada semua perangkat karena
+   foto hero ikut tertarik lepas dari header. Halaman lain tetap bisa tarik-untuk-muat-ulang. */
+html:has([data-hero]) {
+  overscroll-behavior-y: none;
+}
+@media (pointer: fine) {
+  html {
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Titik loading beranda: bergantian naik dan menegas. */
+@utility dot-pulse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: dot-pulse 900ms ease-in-out infinite;
+  }
+}
+
+@keyframes dot-pulse {
+  0%, 60%, 100% { translate: 0 0; opacity: 0.3; }
+  30% { translate: 0 -6px; opacity: 1; }
 }

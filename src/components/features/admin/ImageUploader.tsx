@@ -12,7 +12,7 @@ const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 const MAX_SIZE_BYTES = 2 * 1024 * 1024; // 2 MB
 const BUCKET = "wastelink-public";
 
-export type UploadFolder = "categories" | "collectors";
+type UploadFolder = "categories" | "collectors";
 
 interface ImageUploaderProps {
   /** Hidden input name that carries the final URL into FormData */

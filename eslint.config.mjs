@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Alat bantu lokal (CommonJS), bukan bagian aplikasi.
+    "scripts/**",
+    ".github/**",
   ]),
 ]);
 

@@ -22,7 +22,7 @@ export function CategoriesList({ categories, counts }: CategoriesListProps) {
 
   return (
     <div className="w-full">
-      <SearchInput value={searchQuery} onValueChange={setSearchQuery} label="Cari kategori" placeholder="Cari kategori limbah" />
+      <SearchInput value={searchQuery} onValueChange={setSearchQuery} label="Cari kategori" placeholder="Cari kategori limbah…" />
 
       <div className="mt-8 flex min-h-11 items-center justify-between gap-4">
         <p role="status" className="text-small font-semibold tabular-nums text-ink">
@@ -31,13 +31,16 @@ export function CategoriesList({ categories, counts }: CategoriesListProps) {
       </div>
 
       {filtered.length > 0 ? (
-        <ul className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-4">
-          {filtered.map((cat) => (
-            <li key={cat.id}>
-              <CategoryCard category={cat} count={counts[cat.id] ?? 0} />
-            </li>
-          ))}
-        </ul>
+        <>
+          <h2 className="sr-only">Daftar hasil</h2>
+          <ul className="mt-2 grid gap-4 md:grid-cols-2">
+            {filtered.map((cat) => (
+              <li key={cat.id}>
+                <CategoryCard category={cat} count={counts[cat.id] ?? 0} />
+              </li>
+            ))}
+          </ul>
+        </>
       ) : (
         <div className="mt-2">
           <StateMessage

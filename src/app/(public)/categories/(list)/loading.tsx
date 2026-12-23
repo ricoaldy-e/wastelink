@@ -2,16 +2,14 @@ import { Section } from "@/components/layout/Section";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
 
-// Ruang ilustrasi header dicadangkan (spacer seukuran), bukan digambar, supaya gambar hanya digambar sekali saat halaman asli tiba.
 // Cermin categories/(list)/page.tsx + CategoriesList.tsx + CategoryCard.tsx: ubah bersamaan.
 export default function PublicCategoriesLoading() {
   return (
     <>
       <PageHeader
-        eyebrow="Direktori WasteLink"
+        label="Direktori"
         title="Kategori limbah"
-        description="Pilih kategori limbah yang Anda miliki untuk menemukan pengepul yang menerimanya."
-        art={<div className="aspect-[520/300]" />}
+        description="Pilih jenis yang Anda punya untuk melihat siapa yang menerimanya."
       />
 
       <Section className="pt-8 md:pt-10" contained>
@@ -23,24 +21,15 @@ export default function PublicCategoriesLoading() {
           </div>
         </div>
 
-        <ul className="mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 6 }, (_, i) => (
+        <ul className="mt-2 grid gap-4 md:grid-cols-2">
+          {Array.from({ length: 2 }, (_, i) => (
             <li key={i}>
-              <div className="flex h-full flex-col justify-between gap-10 rounded-lg border border-border bg-surface p-5 md:p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <Skeleton className="h-[1.875rem] w-10" />
-                  <Skeleton className="size-16 shrink-0" />
-                </div>
-                <div>
-                  <div className="text-h2">
-                    <Skeleton className="h-[1lh] w-3/4" />
-                  </div>
-                  <div className="mt-3 text-small">
-                    <Skeleton className="h-[2lh]" />
-                  </div>
-                </div>
-                <div className="border-t border-border pt-4 text-small">
-                  <Skeleton className="h-[1lh] w-1/3" />
+              <div className="flex h-full items-stretch rounded-lg border border-border bg-surface">
+                <Skeleton className="min-h-32 w-28 shrink-0 rounded-none! md:min-h-44 md:w-44" />
+                <div className="flex min-w-0 flex-1 flex-col justify-center p-5 md:p-7">
+                  <Skeleton className="h-8 w-3/5 md:h-10" />
+                  <div className="mt-2 text-small"><Skeleton className="h-[1lh]" /></div>
+                  <div className="mt-4 text-small"><Skeleton className="h-[1lh] w-1/3" /></div>
                 </div>
               </div>
             </li>
